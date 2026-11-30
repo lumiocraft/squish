@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-squish/internal/blob"
+	"github.com/lumiocraft/lumio-squish/internal/blob"
 )
 
 var version = "dev"

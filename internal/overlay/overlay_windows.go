@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/botyoiu852/lumio-squish/internal/blob"
+	"github.com/lumiocraft/lumio-squish/internal/blob"
 )
 
 var (
@@ -121,7 +121,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioSquish"
-	repoURL    = "https://github.com/botyoiu852/lumio-squish"
+	repoURL    = "https://github.com/lumiocraft/lumio-squish"
 
 	baseCanvas = 240.0
 	baseRadius = 46.0

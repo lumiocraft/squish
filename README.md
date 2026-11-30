@@ -72,14 +72,14 @@ No installer, no admin rights, no background service, no account. Delete the fol
 
 Most desktop pets are either a Java runtime with a mascot attached, or a physics-free sprite that walks around ignoring you. Squish is the other thing: a single native exe, under 3 MB, with real (simple) physics you can feel. Throw it at the wall and it squashes. That is the whole idea.
 
-If you want a pet with a personality instead, try our other toy: [Lumio PawPal](https://github.com/botyoiu852/lumio-pawpal), a cat that follows your cursor.
+If you want a pet with a personality instead, try our other toy: [Lumio PawPal](https://github.com/lumiocraft/lumio-pawpal), a cat that follows your cursor.
 
 ## Build it yourself
 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-squish.git
+git clone https://github.com/lumiocraft/lumio-squish.git
 cd lumio-squish
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-squish.exe ./cmd/lumio-squish

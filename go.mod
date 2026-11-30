@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-squish
+module github.com/lumiocraft/lumio-squish
 
 go 1.22
 
