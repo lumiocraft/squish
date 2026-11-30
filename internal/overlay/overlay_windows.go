@@ -343,6 +343,9 @@ func SelfTest() error {
 	if a.model.Pos.Y > work.Y+work.H {
 		return fmt.Errorf("blob fell through the floor: %v", a.model.Pos)
 	}
+	if err := writeSnapshot(a); err != nil {
+		return err
+	}
 	return nil
 }
 

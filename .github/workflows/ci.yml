@@ -28,5 +28,11 @@ jobs:
         run: |
           go build -o lumio-squish.exe ./cmd/lumio-squish
           ./lumio-squish.exe --version
+          $env:LUMIO_SNAPSHOT = "$PWD/real-window.png"
           $p = Start-Process -FilePath ./lumio-squish.exe -ArgumentList '--selftest' -NoNewWindow -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: real-window
+          path: real-window.png
