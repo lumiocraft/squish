@@ -6,9 +6,9 @@
 
 <p align="center">
   <a href="https://github.com/lumiocraft/lumio-squish/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-squish/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-squish/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-squish" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-squish" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6" alt="Platform">
+  <a href="https://github.com/lumiocraft/lumio-squish/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-squish?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-squish?color=555555" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
 <p align="center">
