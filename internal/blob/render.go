@@ -37,7 +37,7 @@ var Skins = []Skin{
 	},
 	{
 		Key: "boo", Name: "Boo", Blurb: "a ghost with a very soft head",
-		Kind: KindGhost, Body: RGB(0xE8EAFF), Belly: RGB(0xFFFFFF), Accent: RGB(0xB8BCEF), Eye: RGB(0x2E2F4A),
+		Kind: KindGhost, Body: RGB(0xEFE8DC), Belly: RGB(0xFFFFFF), Accent: RGB(0xC9BBA6), Eye: RGB(0x3A2E2A),
 	},
 	{
 		Key: "sunny", Name: "Sunny", Blurb: "a star that landed on your desktop",
@@ -128,9 +128,10 @@ func Draw(c *Canvas, s Skin, p Pose, cx, cy, r float64) {
 		c.Ellipse(cx, cy+ry*0.3, rx*0.6, ry*0.42, 0, s.Belly)
 	}
 
-	// Shine.
-	c.Ellipse(cx-rx*0.42, cy-ry*0.48, rx*0.14, ry*0.1, -0.5, Color{A: 1}.WithA(0.55).blend(0xFFFFFF))
-	c.Circle(cx+rx*0.5, cy-ry*0.24, rx*0.06, Color{A: 1}.WithA(0.4).blend(0xFFFFFF))
+	// Highlight: two flat, fully opaque shapes in a lighter tint of the body.
+	hl := Mix(s.Body, RGB(0xFFFFFF), 0.6).WithA(1)
+	c.Ellipse(cx-rx*0.42, cy-ry*0.48, rx*0.14, ry*0.1, -0.5, hl)
+	c.Circle(cx+rx*0.5, cy-ry*0.24, rx*0.06, hl)
 
 	drawFace(c, s, p, cx, cy, math.Min(rx, ry))
 
@@ -182,22 +183,22 @@ func drawFace(c *Canvas, s Skin, p Pose, cx, cy, r float64) {
 				continue
 			}
 			c.Ellipse(ex, eyeY, eyeR, eyeR*(1-0.65*p.Blink), 0, s.Eye)
-			c.Circle(ex+p.LookX*eyeR*0.4, eyeY+p.LookY*eyeR*0.4, eyeR*0.34, Color{A: 1}.WithA(0.85).blend(0xFFFFFF))
+			c.Circle(ex+p.LookX*eyeR*0.4, eyeY+p.LookY*eyeR*0.4, eyeR*0.34, RGB(0xFFFFFF))
 		}
 	}
 
 	// Cheeks.
 	for _, side := range []float64{-1, 1} {
-		c.Ellipse(cx+side*r*0.6, cy+r*0.16, r*0.15, r*0.09, 0, s.Accent.WithA(0.45))
+		c.Ellipse(cx+side*r*0.6, cy+r*0.16, r*0.15, r*0.09, 0, Mix(s.Body, s.Accent, 0.5).WithA(1))
 	}
 
 	// Mouth.
 	mouthY := cy + r*0.28
 	switch p.Mood {
 	case MoodHappy:
-		c.Ellipse(cx, mouthY, r*0.15, r*0.12, 0, Color{A: 1}.WithA(0.85).blend(0x5A3B3B))
+		c.Ellipse(cx, mouthY, r*0.15, r*0.12, 0, RGB(0x5A3B3B))
 	case MoodSurprised:
-		c.Ellipse(cx, mouthY, r*0.1, r*0.13, 0, Color{A: 1}.WithA(0.85).blend(0x5A3B3B))
+		c.Ellipse(cx, mouthY, r*0.1, r*0.13, 0, RGB(0x5A3B3B))
 	default:
 		c.Curve([]Point{
 			{cx - r*0.16, mouthY}, {cx - r*0.08, mouthY + r*0.07}, {cx, mouthY},

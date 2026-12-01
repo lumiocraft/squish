@@ -28,12 +28,6 @@
 ---
 
 
-## Real screenshot
-
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
-
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-squish from the Windows CI runner"></p>
-
 ## What it does
 
 - **Sits there being squishy.** It drops in, bounces a couple of times and settles on the bottom of your screen, breathing slowly.
@@ -58,7 +52,7 @@ Right-click the tray icon to switch squishy, change the size (Tiny / Small / Med
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-squish-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-squish-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-squish.exe`.
 3. The blob drops in near the bottom right, and a little icon appears in the tray.
 
@@ -66,7 +60,7 @@ No installer, no admin rights, no background service, no account. Delete the fol
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-squish-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-squish-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 

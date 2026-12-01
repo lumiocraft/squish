@@ -3,18 +3,18 @@ package blob
 import (
 	"image"
 	"image/color"
-	"image/color/palette"
 	"image/draw"
 	"image/gif"
 	"image/png"
 	"math"
 	"os"
+	"sort"
 )
 
 // Frame renders one demo frame with a soft card background.
 func Frame(m *Model, w, h int, cursor, origin *Point) *image.NRGBA {
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xF8F5FF), func(x, y float64) bool { return true })
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xFAF6EE), func(x, y float64) bool { return true })
 
 	ox, oy := 0.0, 0.0
 	if origin != nil {
@@ -26,9 +26,10 @@ func Frame(m *Model, w, h int, cursor, origin *Point) *image.NRGBA {
 	// Ground shadow, tighter when the blob is close to the floor.
 	ground := float64(h) - 34
 	dist := math.Abs(ground - (cy + m.R))
-	alpha := 0.22 - math.Min(0.18, dist/float64(h)*0.2)
-	c.Ellipse(cx, ground+16, m.R*1.05, 7, 0, RGB(0xB9AEDC).WithA(alpha))
-	c.Fill(0, ground+18, float64(w), float64(h), RGB(0xF1ECFC), func(x, y float64) bool { return true })
+	// Solid, opaque shadow: it shrinks as the blob lifts instead of fading.
+	shrink := 1 - math.Min(0.35, dist/float64(h)*0.9)
+	c.Ellipse(cx, ground+16, m.R*1.05*shrink, 7, 0, RGB(0xE2D6C0))
+	c.Fill(0, ground+18, float64(w), float64(h), RGB(0xF3ECDF), func(x, y float64) bool { return true })
 
 	Draw(c, Skins[m.Skin], m.Pose(), cx, cy, m.R)
 
@@ -106,8 +107,8 @@ func WriteDemoGIF(path string, skinIndex int) error {
 
 		m.Update(dt, in)
 		img := Frame(m, w, h, cursor, &origin)
-		pal := image.NewPaletted(img.Bounds(), palette.Plan9)
-		draw.FloydSteinberg.Draw(pal, pal.Bounds(), img, image.Point{})
+		pal := image.NewPaletted(img.Bounds(), framePalette(img))
+		draw.Draw(pal, pal.Bounds(), img, image.Point{}, draw.Src)
 		frames = append(frames, pal)
 	}
 
@@ -124,7 +125,7 @@ func WriteDemoGIF(path string, skinIndex int) error {
 		Image:     frames,
 		Delay:     delays,
 		LoopCount: 0,
-		Config:    image.Config{ColorModel: color.Palette(palette.Plan9), Width: w, Height: h},
+		Config:    image.Config{ColorModel: frames[0].Palette, Width: w, Height: h},
 	})
 }
 
@@ -134,8 +135,8 @@ func WriteSheet(path string) error {
 	w := cell * len(Skins)
 	h := 170
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xFBF8FF), func(x, y float64) bool { return true })
-	c.Ellipse(float64(w)/2, float64(h)*0.86, float64(w)*0.42, 8, 0, RGB(0xCFC4EA).WithA(0.35))
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xFBF7F0), func(x, y float64) bool { return true })
+	c.Ellipse(float64(w)/2, float64(h)*0.86, float64(w)*0.42, 8, 0, RGB(0xEADFCB))
 	for i, s := range Skins {
 		sub := NewCanvas(cell, h, 3)
 		p := Pose{T: float64(i) * 1.3, SquashX: 1, SquashY: 1, Mood: MoodIdle}
@@ -183,7 +184,7 @@ func blit(c *Canvas, img *image.NRGBA, ox, oy int) {
 }
 
 func drawCursor(c *Canvas, x, y, s float64) {
-	outline := RGB(0x1E1B2E).WithA(0.9)
+	outline := RGB(0x2A211C)
 	white := RGB(0xFFFFFF)
 	pts := []Point{
 		{x, y}, {x, y + s*1.05}, {x + s*0.28, y + s*0.80}, {x + s*0.46, y + s*1.18},
@@ -195,4 +196,37 @@ func drawCursor(c *Canvas, x, y, s float64) {
 		inner[i] = Point{x + (p.X-x)*0.74 + s*0.13, y + (p.Y-y)*0.74 + s*0.10}
 	}
 	c.Poly(inner, white)
+}
+
+// framePalette picks the 255 most used colors of a frame (5 bits per
+// channel). It keeps the real hues; a fixed web palette turned the warm
+// background gray and added teal and magenta dither specks.
+func framePalette(img image.Image) color.Palette {
+	count := map[uint32]int{}
+	b := img.Bounds()
+	for y := b.Min.Y; y < b.Max.Y; y++ {
+		for x := b.Min.X; x < b.Max.X; x++ {
+			r, g, bl, _ := img.At(x, y).RGBA()
+			count[(r>>11)<<10|(g>>11)<<5|bl>>11]++
+		}
+	}
+	keys := make([]uint32, 0, len(count))
+	for k := range count {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if count[keys[i]] != count[keys[j]] {
+			return count[keys[i]] > count[keys[j]]
+		}
+		return keys[i] < keys[j]
+	})
+	if len(keys) > 255 {
+		keys = keys[:255]
+	}
+	pal := color.Palette{color.RGBA{0, 0, 0, 255}}
+	for _, k := range keys {
+		r, g, bl := uint8(k>>10&31)<<3|4, uint8(k>>5&31)<<3|4, uint8(k&31)<<3|4
+		pal = append(pal, color.RGBA{r, g, bl, 255})
+	}
+	return pal
 }

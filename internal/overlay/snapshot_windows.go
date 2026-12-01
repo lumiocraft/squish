@@ -24,7 +24,7 @@ func writeSnapshot(a *app) error {
 		return fmt.Errorf("snapshot: buffer too small")
 	}
 	img := image.NewNRGBA(image.Rect(0, 0, w, h))
-	bg := [3]uint32{24, 26, 38}
+	bg := [3]uint32{28, 26, 24}
 	for i := 0; i < w*h; i++ {
 		b, g, r, al := uint32(a.bits[i*4]), uint32(a.bits[i*4+1]), uint32(a.bits[i*4+2]), uint32(a.bits[i*4+3])
 		// bits are premultiplied BGRA; composite over the backdrop
