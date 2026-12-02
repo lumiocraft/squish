@@ -119,3 +119,7 @@ Versions before this rename kept their settings in `%AppData%\Lumio\Squish` and 
 ## License
 
 MIT, see [LICENSE](LICENSE). The squishies are original art drawn in code by this project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
