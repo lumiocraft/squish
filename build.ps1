@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-squish.exe" ./cmd/lumio-squish
-  $dir = "dist/lumio-squish-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/squish.exe" ./cmd/squish
+  $dir = "dist/squish-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-squish.exe "$dir/lumio-squish.exe"
+  Move-Item -Force dist/squish.exe "$dir/squish.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-squish-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/squish-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-squish-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/squish-$v-windows-amd64.zip and arm64.zip"

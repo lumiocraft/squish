@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-squish/internal/blob"
+	"github.com/lumiocraft/squish/internal/blob"
 )
 
 var (
@@ -121,7 +121,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioSquish"
-	repoURL    = "https://github.com/lumiocraft/lumio-squish"
+	repoURL    = "https://github.com/lumiocraft/squish"
 
 	baseCanvas = 240.0
 	baseRadius = 46.0
@@ -369,7 +369,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow|wsExNoActivate,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Squish"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Squish"))), wsPopup,
 		0, 0, uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -610,7 +610,7 @@ func (a *app) showMenu() {
 	add := func(m uintptr, flags uintptr, id uintptr, text string) {
 		pAppendMenu.Call(m, flags, id, uintptr(unsafe.Pointer(u16(text))))
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio Squish "+a.version)
+	add(menu, mfString|mfGrayed, 0, "Squish "+a.version)
 	add(menu, mfSeparator, 0, "")
 	for i, s := range blob.Skins {
 		f := uintptr(mfString)
@@ -695,7 +695,7 @@ func (a *app) setScale(scale float64) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Squish")
+	tip, _ := windows.UTF16FromString("Squish")
 	copy(nd.Tip[:], tip)
 	return nd
 }

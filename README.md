@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Squish: a green blob falls onto the desktop, bounces, gets thrown and booped" width="360">
+  <img src="assets/demo.gif" alt="Squish: a green blob falls onto the desktop, bounces, gets thrown and booped" width="360">
 </p>
 
-<h1 align="center">Lumio Squish</h1>
+<h1 align="center">Squish</h1>
 
 <p align="center">
-  <a href="https://github.com/lumiocraft/lumio-squish/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/lumio-squish/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/lumiocraft/lumio-squish/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/lumio-squish?color=555555" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/lumio-squish?color=555555" alt="License: MIT"></a>
+  <a href="https://github.com/lumiocraft/squish/actions/workflows/ci.yml"><img src="https://github.com/lumiocraft/squish/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/lumiocraft/squish/releases/latest"><img src="https://img.shields.io/github/v/release/lumiocraft/squish?color=555555" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/lumiocraft/squish?color=555555" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555" alt="Platform">
 </p>
 
@@ -52,15 +52,15 @@ Right-click the tray icon to switch squishy, change the size (Tiny / Small / Med
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-squish-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
-2. Unzip it anywhere and double-click `lumio-squish.exe`.
+1. Open the [latest release](../../releases/latest) and download `squish-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
+2. Unzip it anywhere and double-click `squish.exe`.
 3. The blob drops in near the bottom right, and a little icon appears in the tray.
 
 No installer, no admin rights, no background service, no account. Delete the folder to remove it (use **Quit** in the tray menu first, and turn off **Start with Windows** if you enabled it).
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-squish-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash squish-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
@@ -89,13 +89,13 @@ If you want a pet with a personality instead, try our other toy: [Lumio PawPal](
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-squish.git
-cd lumio-squish
+git clone https://github.com/lumiocraft/squish.git
+cd squish
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-squish.exe ./cmd/lumio-squish
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o squish.exe ./cmd/squish
 ```
 
-On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/lumio-squish --gif` regenerates the README images on any OS (no window needed).
+On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/squish --gif` regenerates the README images on any OS (no window needed).
 
 ## How it works
 

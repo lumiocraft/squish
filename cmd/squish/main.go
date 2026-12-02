@@ -1,4 +1,4 @@
-// Command lumio-squish puts a squishy little blob on your Windows desktop:
+// Command squish puts a squishy little blob on your Windows desktop:
 // drag it, throw it, bounce it off the screen edges and boop it.
 package main
 
@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-squish/internal/blob"
+	"github.com/lumiocraft/squish/internal/blob"
 )
 
 var version = "dev"
@@ -29,7 +29,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("lumio-squish", version)
+		fmt.Println("squish", version)
 		return
 	}
 	if *makeGIF {
@@ -49,7 +49,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Scale: *scale, Skin: *skinKey}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-squish:", err)
+		fmt.Fprintln(os.Stderr, "squish:", err)
 		os.Exit(1)
 	}
 }
