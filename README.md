@@ -82,7 +82,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 Most desktop pets are either a Java runtime with a mascot attached, or a physics-free sprite that walks around ignoring you. Squish is the other thing: a single native exe, under 3 MB, with real (simple) physics you can feel. Throw it at the wall and it squashes. That is the whole idea.
 
-If you want a pet with a personality instead, try our other toy: [Lumio PawPal](https://github.com/lumiocraft/lumio-pawpal), a cat that follows your cursor.
+If you want a pet with a personality instead, try our other toy: [PawPal](https://github.com/lumiocraft/pawpal), a cat that follows your cursor.
 
 ## Build it yourself
 
@@ -115,10 +115,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/squ
 ## License
 
 MIT, see [LICENSE](LICENSE). The squishies are original art drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>
